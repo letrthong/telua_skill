@@ -22,6 +22,12 @@ If using Double-Checked Locking, the singleton instance variable **MUST** be dec
 ### Rule 1.3: Application Context Usage (Prevent Memory Leaks)
 Singletons **MUST NOT** hold direct references to `Activity`, `Fragment`, or `View` Contexts. If a `Context` parameter is passed, store only `context.getApplicationContext()`.
 
+### Rule 1.4: Unit Testability Hooks (`@VisibleForTesting`) & Prefer DI Over Singleton
+* **Prefer Constructor Injection:** Avoid creating a `static` Singleton when a single shared instance can be managed and injected via Constructor Injection (e.g., from `Application` or a service entrypoint).
+* **Mandatory Test Reset Hook:** Whenever a `static` Singleton is required, provide a **package-private** `@VisibleForTesting static void resetForTesting()` method so unit tests can clear `sInstance = null` in `@After` / `tearDown()` and avoid leaking state across test cases (preserving F.I.R.S.T Independence).
+* **Optional Mock Injection Hook:** When callers invoke `MySingleton.getInstance()` directly and require a mock in unit tests, also provide a **package-private** `@VisibleForTesting static void setInstanceForTesting(MySingleton instance)` method.
+* **Visibility & Thread Safety:** Test hooks **MUST** remain package-private (never `public`) and synchronize on the same lock used by `init()` / `getInstance()`. Use `androidx.annotation.VisibleForTesting` (or AOSP `com.android.internal.annotations.VisibleForTesting`).
+
 ---
 
 ## 2. Code Transformation Examples
@@ -76,6 +82,16 @@ public class NetworkManager {
         }
         return InstanceHolder.sInstance;
     }
+
+    @VisibleForTesting
+    static synchronized void resetForTesting() {
+        InstanceHolder.sInstance = null;
+    }
+
+    @VisibleForTesting
+    static synchronized void setInstanceForTesting(NetworkManager instance) {
+        InstanceHolder.sInstance = instance;
+    }
 }
 ```
 
@@ -97,6 +113,20 @@ public class CacheRepository {
         }
         return sInstance;
     }
+
+    @VisibleForTesting
+    static void resetForTesting() {
+        synchronized (CacheRepository.class) {
+            sInstance = null;
+        }
+    }
+
+    @VisibleForTesting
+    static void setInstanceForTesting(CacheRepository instance) {
+        synchronized (CacheRepository.class) {
+            sInstance = instance;
+        }
+    }
 }
 ```
 
@@ -108,3 +138,4 @@ Before emitting any Singleton implementation:
 1. [ ] Is the singleton instance thread-safe (Bill Pugh Holder or `volatile` Double-Checked Locking)? -> **Must be Yes**.
 2. [ ] Is `context.getApplicationContext()` stored instead of raw `Activity` Context? -> **Must be Yes**.
 3. [ ] Is the constructor `private`? -> **Must be Yes**.
+4. [ ] Are package-private `@VisibleForTesting` hooks (`resetForTesting()`, and `setInstanceForTesting(...)` if needed) provided and properly synchronized so unit tests stay independent? -> **Must be Yes**.

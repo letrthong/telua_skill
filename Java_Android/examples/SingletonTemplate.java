@@ -18,6 +18,7 @@
 package com.example.app.examples;
 
 import android.content.Context;
+import androidx.annotation.VisibleForTesting; // In AOSP platform code, use com.android.internal.annotations.VisibleForTesting
 import java.util.Objects;
 
 /**
@@ -29,6 +30,7 @@ import java.util.Objects;
  *    parameter at creation time; Bill Pugh only works for parameterless constructors.
  * 2. Storing ApplicationContext to prevent Activity Context Memory Leaks.
  * 3. Private constructor preventing direct instantiation.
+ * 4. Package-private {@link VisibleForTesting} hooks for isolated unit testing.
  */
 public class SingletonTemplate {
 
@@ -76,5 +78,25 @@ public class SingletonTemplate {
 
     public Context getApplicationContext() {
         return mApplicationContext;
+    }
+
+    /**
+     * Resets the singleton instance between unit tests to keep test cases independent.
+     */
+    @VisibleForTesting
+    static void resetForTesting() {
+        synchronized (SingletonTemplate.class) {
+            sInstance = null;
+        }
+    }
+
+    /**
+     * Overrides the singleton instance with a mock/fake for unit testing callers.
+     */
+    @VisibleForTesting
+    static void setInstanceForTesting(SingletonTemplate instance) {
+        synchronized (SingletonTemplate.class) {
+            sInstance = instance;
+        }
     }
 }
