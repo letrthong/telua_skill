@@ -37,7 +37,7 @@ flowchart LR
    * Provide visual Mermaid diagrams: Class structure, asynchronous sequence flows, and threading models.
    * Formulate immutable DTO contracts (Java Records) separating data from behavior.
 3. **Phase 3: Task Breakdown & Checklist (`tasks/`):**
-   * Register the feature into [tasks/CHECKLIST.md](file:///d:/code/telua_skill/Java_Android/tasks/CHECKLIST.md).
+   * Register the feature into [tasks/CHECKLIST.md](../tasks/CHECKLIST.md).
    * Create a dedicated task card (`tasks/TASK_XX_*.md`) with granular, trackable checkbox items (`[x]` / `[ ]`).
 4. **Phase 4: Dependency & Safety Pre-Check (`docs/` & `rules/`):**
    * Consult `docs/` to reuse existing SDK bindings and avoid redundant codebase rescanning (**Prevent Re-Scanning Rule**).
@@ -79,7 +79,7 @@ Before creating or editing any `.java` production source file, the engineer or A
 
 * [ ] **Gate 1 (Requirements Gate):** Is there a corresponding file in `requirements/` defining the user story and BDD acceptance criteria?
 * [ ] **Gate 2 (Design Gate):** Is there a corresponding architectural spec in `design/` with Mermaid class/sequence diagrams and defined interfaces?
-* [ ] **Gate 3 (Task Tracking Gate):** Is the task registered in [tasks/CHECKLIST.md](file:///d:/code/telua_skill/Java_Android/tasks/CHECKLIST.md) and tracked via a `tasks/TASK_XX_*.md` checklist?
+* [ ] **Gate 3 (Task Tracking Gate):** Is the task registered in [tasks/CHECKLIST.md](../tasks/CHECKLIST.md) and tracked via a `tasks/TASK_XX_*.md` checklist?
 * [ ] **Gate 4 (Docs & Rules Gate):** Have all external SDK dependencies and threading risks been cross-referenced with `docs/` and `rules/`?
 * [ ] **Gate 5 (Human Sign-Off Gate):** Has the developer explicitly approved the proposed architectural design?
 
@@ -98,6 +98,6 @@ Before creating or editing any `.java` production source file, the engineer or A
 * **Correction:** Treat `design/` and `requirements/` as living contracts. If implementation details shift, update the design document first.
 
 ### ❌ Anti-Pattern 3: Untracked Code Changes
-* **Violation:** Implementing features across multiple sessions without updating [tasks/CHECKLIST.md](file:///d:/code/telua_skill/Java_Android/tasks/CHECKLIST.md).
+* **Violation:** Implementing features across multiple sessions without updating [tasks/CHECKLIST.md](../tasks/CHECKLIST.md).
 * **Consequence:** Team members and AI agents lose visibility into feature completion status, duplicate work, or leave critical subtasks incomplete.
 * **Correction:** Tick checkbox subtasks in `tasks/TASK_XX_*.md` after every completed commit or verification run.

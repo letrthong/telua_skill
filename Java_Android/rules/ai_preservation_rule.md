@@ -33,10 +33,10 @@ Whenever an AI agent receives a request to implement a new feature, add a helper
 
 ### Rule 1.5: Mandatory Workspace Rule Compliance for Newly Added Code
 While existing legacy code is preserved untouched, all **newly added code** (new methods, extended classes, new fields, or logic branches) **MUST STILL STRICTLY COMPLY** with all 24 workspace engineering rules:
-* **Naming Conventions:** Must use `m`/`s` field prefixes and JLS modifier ordering ([naming_rule.md](file:///d:/code/telua_skill/Java_Android/rules/naming_rule.md)).
-* **Clean Code Limits:** Must limit new methods to $\le 35$ lines and method parameters to $\le 3$ ([parameter_count_and_builder_rule.md](file:///d:/code/telua_skill/Java_Android/rules/parameter_count_and_builder_rule.md) & [method_length_and_file_structure_rule.md](file:///d:/code/telua_skill/Java_Android/rules/method_length_and_file_structure_rule.md)).
-* **Safety & Threading:** Must enforce thread safety, non-blocking execution, and defensive null safety ([ui_thread_rule.md](file:///d:/code/telua_skill/Java_Android/rules/ui_thread_rule.md) & [handler_rule.md](file:///d:/code/telua_skill/Java_Android/rules/handler_rule.md)).
-* **Logging & Testing:** Must use `AppLogger` ([log_rule.md](file:///d:/code/telua_skill/Java_Android/rules/log_rule.md)) and generate corresponding JUnit4/Mockito unit tests ([unit_testability_rule.md](file:///d:/code/telua_skill/Java_Android/rules/unit_testability_rule.md)).
+* **Naming Conventions:** Must use `m`/`s` field prefixes and JLS modifier ordering ([naming_rule.md](naming_rule.md)).
+* **Clean Code Limits:** Must limit new methods to $\le 35$ lines and method parameters to $\le 3$ ([parameter_count_and_builder_rule.md](parameter_count_and_builder_rule.md) & [method_length_and_file_structure_rule.md](method_length_and_file_structure_rule.md)).
+* **Safety & Threading:** Must enforce thread safety, non-blocking execution, and defensive null safety ([ui_thread_rule.md](ui_thread_rule.md) & [handler_rule.md](handler_rule.md)).
+* **Logging & Testing:** Must use `AppLogger` ([log_rule.md](log_rule.md)) and generate corresponding JUnit4/Mockito unit tests ([unit_testability_rule.md](unit_testability_rule.md)).
 
 ### Rule 1.6: Harmonization with Controlled Boy Scout Rule
 * The traditional "Boy Scout Rule" (leaving the codebase cleaner than found) is strictly bounded to **newly added code** and **explicit user refactoring commands**.
@@ -49,7 +49,7 @@ When the user explicitly commands a code refactoring task on a module that has e
 3. **Prohibition of Test Assertion Tampering:**
    * **FORBIDDEN:** The AI **MUST NEVER** comment out failing assertions, delete failing unit test cases, or alter expected test outputs to force tests to pass after refactoring.
    * **CORRECT ACTION:** If an existing unit test fails post-refactoring, it proves the refactored code broke a behavioral contract. The AI **MUST** fix the refactored source code to satisfy the existing test, NOT alter the test.
-4. **New Unit Tests for Extracted Helper Classes:** If refactoring extracts new helper classes or interfaces, the AI **MUST** generate new matching unit test suites ([unit_testability_rule.md](file:///d:/code/telua_skill/Java_Android/rules/unit_testability_rule.md)) for the extracted components while keeping existing test suites intact.
+4. **New Unit Tests for Extracted Helper Classes:** If refactoring extracts new helper classes or interfaces, the AI **MUST** generate new matching unit test suites ([unit_testability_rule.md](unit_testability_rule.md)) for the extracted components while keeping existing test suites intact.
 
 ### Rule 1.8: Mandatory End-to-End Execution & Completion Reporting Workflow
 Whenever completing a coding task, feature addition, or bug fix, the AI **MUST** execute and document the following 6-step cycle:
@@ -64,7 +64,7 @@ Whenever completing a coding task, feature addition, or bug fix, the AI **MUST**
    * 🧪 **Verification Results:** Results of unit test and static analysis execution (`./gradlew lintDebug`).
 
 ### Rule 1.9: Configurable Verification Checklist & Flag Gating
-The AI **MUST** inspect the `verification_steps` array inside [verification_config.json](file:///d:/code/telua_skill/Java_Android/scripts/verification_config.json) before executing verification tasks:
+The AI **MUST** inspect the `verification_steps` array inside [verification_config.json](../scripts/verification_config.json) before executing verification tasks:
 * The AI **MUST** iterate through the `verification_steps` array sequentially from top to bottom.
 * **If `enabled: true`:** The AI **MUST** execute the step's `command` and log its pass/fail status in the completion report.
 * **If `enabled: false`:** The AI **SKIPS** that step cleanly and marks it as `[SKIPPED (Disabled in Config)]` in the completion report, saving execution time for quick drafts or offline environments.

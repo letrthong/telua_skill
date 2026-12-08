@@ -203,7 +203,7 @@ When multiple client classes (e.g., `ClientModuleA`, `ClientModuleB`) must share
 
 | Dimension | Pattern A: Provider Indirection (Pull) 🏆 | Pattern B: Multi-Subscriber Observer (Push) |
 | :--- | :--- | :--- |
-| **Reference Template** | [ResilientConnectionShareTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/ResilientConnectionShareTemplate.java) | [MultiSubscriberConnectionTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/MultiSubscriberConnectionTemplate.java) |
+| **Reference Template** | [ResilientConnectionShareTemplate.java](../examples/ResilientConnectionShareTemplate.java) | [MultiSubscriberConnectionTemplate.java](../examples/MultiSubscriberConnectionTemplate.java) |
 | **Industry Adoption** | **~75% (Recommended Primary)** | **~25% (Domain Specific)** |
 | **Interaction Model** | **Pull on Demand:** Clients call `provider.executeWithConnection(...)`. | **Push Broadcast:** Manager pushes new connection to subscribers. |
 | **Client Complexity** | **Zero Overhead:** Clients never store the raw connection handle. | **Moderate:** Clients must implement listener and manage reference lifecycle. |
@@ -213,7 +213,7 @@ When multiple client classes (e.g., `ClientModuleA`, `ClientModuleB`) must share
 ---
 
 ### Pattern A: Provider Indirection Pattern (Pull on Demand — Recommended Primary ~75%)
-* **Benchmark:** [ResilientConnectionShareTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/ResilientConnectionShareTemplate.java)
+* **Benchmark:** [ResilientConnectionShareTemplate.java](../examples/ResilientConnectionShareTemplate.java)
 * **Core Principle:** Clients (`AudioControllerA`, `HvacControllerB`) **NEVER** hold a direct reference to the raw connection session. Instead, they hold a reference to the `ConnectionProvider` (or Singleton Manager).
 * **Execution Flow:** Every client command queries the active session on-demand:
   ```java
@@ -224,7 +224,7 @@ When multiple client classes (e.g., `ClientModuleA`, `ClientModuleB`) must share
 ---
 
 ### Pattern B: Multi-Subscriber Push Re-Share Pattern (Observer — Domain Specific ~25%)
-* **Benchmark:** [MultiSubscriberConnectionTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/MultiSubscriberConnectionTemplate.java)
+* **Benchmark:** [MultiSubscriberConnectionTemplate.java](../examples/MultiSubscriberConnectionTemplate.java)
 * **Core Principle:** Used when clients **MUST** hold the connection handle directly (e.g., to re-register callbacks on AOSP `CarService` restart, re-subscribe to MQTT topics, or update UI connection badges).
 * **Two-Stage Stale Prevention Lifecycle:**
   1. **Disconnection Broadcast (`onConnectionLost`):** Manager immediately notifies all registered subscribers in `CopyOnWriteArrayList` to nullify their cached handle (`mCachedConnection = null`), preventing calls to dead sockets.
@@ -237,9 +237,9 @@ When multiple client classes (e.g., `ClientModuleA`, `ClientModuleB`) must share
 ## 4. AI Self-Correction & Verification Checklist
 
 Before generating or reviewing any multithreaded Java code:
-1. [ ] Is every `volatile` field copied into a local variable (`T local = mField;`) before multi-read or *check-then-act* logic (as demonstrated in [MediaPlaybackStateTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/MediaPlaybackStateTemplate.java))? -> **Must be Yes**.
+1. [ ] Is every `volatile` field copied into a local variable (`T local = mField;`) before multi-read or *check-then-act* logic (as demonstrated in [MediaPlaybackStateTemplate.java](../examples/MediaPlaybackStateTemplate.java))? -> **Must be Yes**.
 2. [ ] Are objects referenced by `volatile` strictly immutable (no in-place mutations)? -> **Must be Yes**.
 3. [ ] If implementing DCL for Singletons, is the local variable copy optimization applied? -> **Must be Yes**.
-4. [ ] For shared connections across multiple classes, is **Provider Indirection** ([ResilientConnectionShareTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/ResilientConnectionShareTemplate.java)) preferred unless explicit callback re-registration or UI state observation is required ([MultiSubscriberConnectionTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/MultiSubscriberConnectionTemplate.java))? -> **Must be Yes**.
+4. [ ] For shared connections across multiple classes, is **Provider Indirection** ([ResilientConnectionShareTemplate.java](../examples/ResilientConnectionShareTemplate.java)) preferred unless explicit callback re-registration or UI state observation is required ([MultiSubscriberConnectionTemplate.java](../examples/MultiSubscriberConnectionTemplate.java))? -> **Must be Yes**.
 5. [ ] Are external listeners, callbacks, or I/O calls executed strictly **outside** `synchronized` blocks? -> **Must be Yes**.
 6. [ ] Are atomic primitives (`AtomicBoolean`, `AtomicInteger`) used for simple flags/counters instead of method-wide locks? -> **Must be Yes**.

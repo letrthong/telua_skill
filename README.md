@@ -25,31 +25,31 @@ telua_skill/
 
 ## 🚀 Domain Modules Overview
 
-### 1. 🤖 [Java/Android Engineering Suite](file:///d:/code/telua_skill/Java_Android/ReadMe.md)
+### 1. 🤖 [Java/Android Engineering Suite](Java_Android/ReadMe.md)
 
 Designed for mission-critical Android System Services, Automotive (AAOS) applications, and enterprise Java development:
 
-* 📜 **27 Quality & Safety Rule Modules ([rules/](file:///d:/code/telua_skill/Java_Android/rules/))**:
+* 📜 **27 Quality & Safety Rule Modules ([rules/](Java_Android/rules/))**:
   * **IPC & Binder Safety:** AIDL `oneway` callbacks, Binder thread pool offloading (<5ms), 1MB buffer limits, `RemoteCallbackList`, `linkToDeath()`, Parcelable field ordering, permission checks, `clearCallingIdentity`.
   * **Threading & Resilience:** UI thread safety, ANR prevention, `ExecutorService` lifecycle shutdown, API latency timeout wrappers.
   * **Architecture & Hygiene:** Clean Code separation (DTO vs Service), Constructor DI, 35-line method limits, Builder pattern for $\le 3$ params, non-destructive AI code preservation (`ai_preservation_rule.md`), logger encapsulation (`AppLogger`).
   * **Static Analysis:** Android Lint (`./gradlew lintDebug`), Checkstyle, and PMD quality gates.
 
-* 💻 **23 Benchmark Reference Templates ([examples/](file:///d:/code/telua_skill/Java_Android/examples/))**:
+* 💻 **23 Benchmark Reference Templates ([examples/](Java_Android/examples/))**:
   * Gold-standard code benchmarks for Producer-Consumer bounded queues, `CarServiceConnection`, Observer-Strategy-Factory architecture, CarProperty subscriptions, Repository pattern, and JUnit4/Mockito test suites.
 
 ---
 
-### 2. ⚙️ [C/C++ Warning Remediation Suite](file:///d:/code/telua_skill/C++/README.md)
+### 2. ⚙️ [C/C++ Warning Remediation Suite](C++/README.md)
 
 Designed to eliminate strict compiler warnings (`-Werror`) in GCC/Clang builds:
 
-* 📄 **[double-promotion.skill](file:///d:/code/telua_skill/C++/double-promotion.skill)**: Fix implicit `float` to `double` promotion in variadic calls (`printf`/`snprintf`).
-* 📄 **[format-truncation.skill](file:///d:/code/telua_skill/C++/format-truncation.skill)**: Prevent string buffer overflow/truncation warnings.
-* 📄 **[missing-declarations.skill](file:///d:/code/telua_skill/C++/missing-declarations.skill)**: Fix missing function prototypes and static linkage specifiers.
-* 📄 **[packed.skill](file:///d:/code/telua_skill/C++/packed.skill)**: Handle unaligned memory access & struct packing attributes.
-* 📄 **[unused-parameter.skill](file:///d:/code/telua_skill/C++/unused-parameter.skill)**: Resolve unused parameter warnings clean of side-effects.
-* 📄 **[wrong-format.skill](file:///d:/code/telua_skill/C++/wrong-format.skill)**: Correct format specifier mismatches (`printf`/`scanf`).
+* 📄 **[double-promotion.skill](C++/double-promotion.skill)**: Fix implicit `float` to `double` promotion in variadic calls (`printf`/`snprintf`).
+* 📄 **[format-truncation.skill](C++/format-truncation.skill)**: Prevent string buffer overflow/truncation warnings.
+* 📄 **[missing-declarations.skill](C++/missing-declarations.skill)**: Fix missing function prototypes and static linkage specifiers.
+* 📄 **[packed.skill](C++/packed.skill)**: Handle unaligned memory access & struct packing attributes.
+* 📄 **[unused-parameter.skill](C++/unused-parameter.skill)**: Resolve unused parameter warnings clean of side-effects.
+* 📄 **[wrong-format.skill](C++/wrong-format.skill)**: Correct format specifier mismatches (`printf`/`scanf`).
 
 ---
 
@@ -58,10 +58,10 @@ Designed to eliminate strict compiler warnings (`-Werror`) in GCC/Clang builds:
 Whenever performing code generation, refactoring, code review, or debugging within this workspace, AI agents **MUST**:
 
 1. **Identify Target Domain:** Determine whether the task belongs to `Java_Android` or `C++`.
-2. **Consult Rule Manifest:** Check matching rules in [Java_Android/rules/](file:///d:/code/telua_skill/Java_Android/rules/) or compiler skills in [C++/](file:///d:/code/telua_skill/C++/README.md).
-3. **Align with Benchmark Code:** Cross-reference structural patterns against [Java_Android/examples/](file:///d:/code/telua_skill/Java_Android/examples/).
+2. **Consult Rule Manifest:** Check matching rules in [Java_Android/rules/](Java_Android/rules/) or compiler skills in [C++/](C++/README.md).
+3. **Align with Benchmark Code:** Cross-reference structural patterns against [Java_Android/examples/](Java_Android/examples/).
 4. **Enforce Engineering Tenets:**
-   * 🧹 **Controlled Boy Scout Rule:** Apply clean code rules to newly added code. Refactor existing legacy code ONLY upon explicit user request ([ai_preservation_rule.md](file:///d:/code/telua_skill/Java_Android/rules/ai_preservation_rule.md)).
+   * 🧹 **Controlled Boy Scout Rule:** Apply clean code rules to newly added code. Refactor existing legacy code ONLY upon explicit user request ([ai_preservation_rule.md](Java_Android/rules/ai_preservation_rule.md)).
    * 🔍 **Root Cause Analysis:** Never mask symptoms or swallow exceptions silently.
    * 🧪 **Verification:** Run unit tests and static analysis verification commands before completing tasks.
 
@@ -71,4 +71,4 @@ Whenever performing code generation, refactoring, code review, or debugging with
 
 This repository contains code templates generated and refactored by **Gemini 3.6 Pro** in pair-programming collaboration with the maintainer. AOSP reference code patterns are adapted under the **Apache License, Version 2.0**.
 
-For full details, see **[LICENSE.md](file:///d:/code/telua_skill/LICENSE.md)**.
+For full details, see **[LICENSE.md](LICENSE.md)**.

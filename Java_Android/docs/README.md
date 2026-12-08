@@ -11,14 +11,14 @@ This directory serves as a shared knowledge registry recording SDK integration p
 
 ---
 
-## 📋 Standard SDK Integration Template ([template.md](file:///d:/code/telua_skill/Java_Android/docs/template.md))
+## 📋 Standard SDK Integration Template ([template.md](template.md))
 
-Whenever integrating a new SDK or third-party library, copy **[template.md](file:///d:/code/telua_skill/Java_Android/docs/template.md)** to create a new record inside `docs/` (e.g., `docs/payment_sdk_integration.md`).
+Whenever integrating a new SDK or third-party library, copy **[template.md](template.md)** to create a new record inside `docs/` (e.g., `docs/payment_sdk_integration.md`).
 
 ---
 
 ## 📚 Existing Integration Records & Benchmark References
 
-* 📄 **[template.md](file:///d:/code/telua_skill/Java_Android/docs/template.md)**: Blank standard template for recording new SDK integrations.
-* 📄 **[car_volume_callback_handler_integration.md](file:///d:/code/telua_skill/Java_Android/docs/car_volume_callback_handler_integration.md)**: AOSP `CarVolumeCallbackHandler` architectural integration notes, thread safety, and multi-client dispatch rules.
-* 📄 **[example_sdk_integration.md](file:///d:/code/telua_skill/Java_Android/docs/example_sdk_integration.md)**: Payment SDK integration reference showing canonical usage, build dependencies, and defensive guards.
+* 📄 **[template.md](template.md)**: Blank standard template for recording new SDK integrations.
+* 📄 **[car_volume_callback_handler_integration.md](car_volume_callback_handler_integration.md)**: AOSP `CarVolumeCallbackHandler` architectural integration notes, thread safety, and multi-client dispatch rules.
+* 📄 **[example_sdk_integration.md](example_sdk_integration.md)**: Payment SDK integration reference showing canonical usage, build dependencies, and defensive guards.

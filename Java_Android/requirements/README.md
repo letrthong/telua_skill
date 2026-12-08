@@ -13,7 +13,7 @@ This directory contains functional specifications, business logic rules, user st
 
 ## 📋 Usage & Workflow
 
-1. **Copy Template:** Whenever defining a new feature requirement, copy **[template.md](file:///d:/code/telua_skill/Java_Android/requirements/template.md)** to create a new markdown file inside `requirements/` (e.g., `requirements/user_authentication.md`).
+1. **Copy Template:** Whenever defining a new feature requirement, copy **[template.md](template.md)** to create a new markdown file inside `requirements/` (e.g., `requirements/user_authentication.md`).
 2. **Define Objectives:** Write high-level goals, target users, and functional requirements (`FR-101`, `FR-102`).
 3. **Use BDD Format:** Structure User Stories using **Given-When-Then** acceptance criteria scenarios.
 4. **Specify Edge Cases:** Document debouncing, offline timeout fallbacks, and memory boundary conditions.
@@ -22,4 +22,4 @@ This directory contains functional specifications, business logic rules, user st
 
 ## 📚 Standard Files & Benchmark References
 
-* 📄 **[template.md](file:///d:/code/telua_skill/Java_Android/requirements/template.md)**: Blank standard template for business feature requirements.
+* 📄 **[template.md](template.md)**: Blank standard template for business feature requirements.

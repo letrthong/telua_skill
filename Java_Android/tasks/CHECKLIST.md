@@ -20,9 +20,9 @@ This document tracks all engineering tasks, sprint milestones, feature progressi
 
 | Task ID | Feature / Task Name | Status | Requirements | Design Blueprint | Code Deliverables | Verification |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **TASK-01** | Thread-Safe Concurrency & Local Copy Architecture | ✅ DONE | [N/A (Core Rule)] | [thread_safety_concurrency_rule.md](file:///d:/code/telua_skill/Java_Android/rules/thread_safety_concurrency_rule.md) | `MediaPlaybackStateTemplate.java` | 100% Pass |
-| **TASK-02** | Automotive CarAudioService Reconnect Architecture | ✅ DONE | [car_volume_callback_handler_integration.md](file:///d:/code/telua_skill/Java_Android/docs/car_volume_callback_handler_integration.md) | [CarAudioConnectionSharingTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/CarAudioConnectionSharingTemplate.java) | `CarAudioConnectionSharingTemplate.java` | Single-Thread Looper Pass |
-| **TASK-03** | Storefront & Ordering Experience Engine | 🔄 IN PROGRESS | [template.md](file:///d:/code/telua_skill/Java_Android/requirements/template.md) | [template.md](file:///d:/code/telua_skill/Java_Android/design/template.md) | [TASK_03_STOREFRONT_AND_ORDERING_EXPERIENCE.md](file:///d:/code/telua_skill/Java_Android/tasks/TASK_03_STOREFRONT_AND_ORDERING_EXPERIENCE.md) | In Progress |
+| **TASK-01** | Thread-Safe Concurrency & Local Copy Architecture | ✅ DONE | [N/A (Core Rule)] | [thread_safety_concurrency_rule.md](../rules/thread_safety_concurrency_rule.md) | `MediaPlaybackStateTemplate.java` | 100% Pass |
+| **TASK-02** | Automotive CarAudioService Reconnect Architecture | ✅ DONE | [car_volume_callback_handler_integration.md](../docs/car_volume_callback_handler_integration.md) | [CarAudioConnectionSharingTemplate.java](../examples/CarAudioConnectionSharingTemplate.java) | `CarAudioConnectionSharingTemplate.java` | Single-Thread Looper Pass |
+| **TASK-03** | Storefront & Ordering Experience Engine | 🔄 IN PROGRESS | [template.md](../requirements/template.md) | [template.md](../design/template.md) | [TASK_03_STOREFRONT_AND_ORDERING_EXPERIENCE.md](TASK_03_STOREFRONT_AND_ORDERING_EXPERIENCE.md) | In Progress |
 
 ---
 
@@ -38,7 +38,7 @@ This document tracks all engineering tasks, sprint milestones, feature progressi
 
 ## 🛠️ Instructions for Adding New Tasks
 
-1. Duplicate [tasks/template.md](file:///d:/code/telua_skill/Java_Android/tasks/template.md) to `tasks/TASK_XX_FEATURE_NAME.md`.
-2. Ensure [requirements/](file:///d:/code/telua_skill/Java_Android/requirements/) and [design/](file:///d:/code/telua_skill/Java_Android/design/) artifacts exist before starting implementation (**Spec-Driven Development**).
+1. Duplicate [tasks/template.md](template.md) to `tasks/TASK_XX_FEATURE_NAME.md`.
+2. Ensure [requirements/](../requirements/) and [design/](../design/) artifacts exist before starting implementation (**Spec-Driven Development**).
 3. Register the new task row in the **Master Task Board** above.
 4. Check off task sub-items as progress is made.

@@ -21,7 +21,7 @@ This repository contains engineering rules, AI skill directives, architectural b
 
 ## 📜 Open-Source Source Code Attribution (AOSP)
 
-Portions of the reference templates in `Java_Android/examples/` and integration notes in `Java_Android/docs/` (specifically [CarVolumeCallbackHandlerTemplate.java](file:///d:/code/telua_skill/Java_Android/examples/CarVolumeCallbackHandlerTemplate.java) and [car_volume_callback_handler_integration.md](file:///d:/code/telua_skill/Java_Android/docs/car_volume_callback_handler_integration.md)) are adapted from the **Android Open Source Project (AOSP)**.
+Portions of the reference templates in `Java_Android/examples/` and integration notes in `Java_Android/docs/` (specifically [CarVolumeCallbackHandlerTemplate.java](Java_Android/examples/CarVolumeCallbackHandlerTemplate.java) and [car_volume_callback_handler_integration.md](Java_Android/docs/car_volume_callback_handler_integration.md)) are adapted from the **Android Open Source Project (AOSP)**.
 
 * **Original Source Repository:** Android Open Source Project (AOSP) — `packages/services/Car/`
 * **Original Source Link:** [cs.android.com CarVolumeCallbackHandler.java](https://cs.android.com/android/platform/superproject/+/android-latest-release:packages/services/Car/service/src/com/android/car/audio/CarVolumeCallbackHandler.java)

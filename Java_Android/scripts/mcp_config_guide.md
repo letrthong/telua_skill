@@ -25,7 +25,7 @@ This document defines configuration instructions, recommended open-source MCP se
 In your project workspace, create a file at `.vscode/mcp.json`:
 
 ```
-d:\code\telua_skill\.vscode\mcp.json
+<workspace_root>/.vscode/mcp.json
 ```
 
 ### Step 2: Add Configuration JSON
