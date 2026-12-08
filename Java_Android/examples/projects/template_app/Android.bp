@@ -1,0 +1,39 @@
+// Copyright (C) 2026 Telua Skill Project
+// Licensed under the Apache License, Version 2.0
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Reusable app logic library (keeps business/controller code testable on JVM host)
+java_library {
+    name: "TemplateAppLib",
+    srcs: ["src/**/*.java"],
+    libs: [
+        "androidx.annotation_annotation",
+    ],
+}
+
+// Production AAOS / Android App APK
+android_app {
+    name: "TemplateApp",
+    manifest: "AndroidManifest.xml",
+    static_libs: [
+        "TemplateAppLib",
+    ],
+    platform_apis: true,
+    privileged: true,
+    certificate: "platform",
+}
+
+// Fast host-side JVM Unit Tests (no emulator/device needed, runs in milliseconds)
+java_test_host {
+    name: "TemplateAppHostTests",
+    srcs: ["tests/src/**/*.java"],
+    static_libs: [
+        "TemplateAppLib",
+        "junit",
+        "mockito-robolectric-prebuilt",
+    ],
+    test_suites: ["general-tests"],
+}

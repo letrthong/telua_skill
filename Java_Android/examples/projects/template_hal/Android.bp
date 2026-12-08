@@ -1,0 +1,62 @@
+// Copyright (C) 2026 Telua Skill Project
+// Licensed under the Apache License, Version 2.0
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+aidl_interface {
+    name: "android.hardware.automotive.example",
+    vendor_available: true,
+    srcs: ["aidl/android/hardware/automotive/example/*.aidl"],
+    stability: "vintf",
+    backend: {
+        java: {
+            enabled: true,
+            sdk_version: "module_current",
+        },
+        ndk: {
+            enabled: true,
+        },
+    },
+}
+
+// Core HAL logic library (shared between vendor service binary and host/target GTest)
+cc_library_static {
+    name: "libexample_vehicle_hal_core",
+    vendor: true,
+    host_supported: true,
+    srcs: [
+        "default/ExampleVehicleHal.cpp",
+    ],
+    export_include_dirs: ["default"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "android.hardware.automotive.example-V1-ndk",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+}
+
+// Fast host-side GTest + GMock unit test (runs in milliseconds without hardware)
+cc_test {
+    name: "ExampleVehicleHalHostTest",
+    host_supported: true,
+    srcs: [
+        "tests/ExampleVehicleHalTest.cpp",
+    ],
+    static_libs: [
+        "libexample_vehicle_hal_core",
+        "libgmock",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "android.hardware.automotive.example-V1-ndk",
+    ],
+    test_suites: ["general-tests"],
+}

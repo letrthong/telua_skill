@@ -33,6 +33,7 @@ Whenever generating, reviewing, or refactoring Java/Android code in this workspa
 * 📁 **[docs/](docs/README.md)**: Shared knowledge registry for integrated SDKs, library dependencies, imports, and risks.
 * 🛠️ **[scripts/](scripts/mcp_config_guide.md)**: Development tool configurations, GitHub MCP Server setup, and integration guides.
 * 📁 **[examples/](examples/)**: 23 gold-standard benchmark reference templates.
+* 🏗️ **[examples/projects/](examples/projects/README.md)**: 3 end-to-end AOSP/AAOS vertical-slice project templates (`template_app`, `template_services`, `template_hal`) with `Android.bp` and host-side unit tests.
 * 📁 **[rules/](rules/)**: 27 mandatory engineering quality & safety rule modules.
 
 ### 🔍 Detailed Distinction Between `requirements/`, `design/`, and `docs/`

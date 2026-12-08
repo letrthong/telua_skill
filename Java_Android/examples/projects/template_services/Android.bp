@@ -1,0 +1,53 @@
+// Copyright (C) 2026 Telua Skill Project
+// Licensed under the Apache License, Version 2.0
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// AIDL contract library
+java_library {
+    name: "TemplateVehicleServiceAidl",
+    srcs: ["aidl/**/*.aidl"],
+    aidl: {
+        include_dirs: ["aidl"],
+    },
+}
+
+// Pure core service logic (host-testable without booting Android framework)
+java_library {
+    name: "TemplateVehicleServiceCore",
+    srcs: [
+        "src/com/example/service/hal/**/*.java",
+        "src/com/example/service/core/**/*.java",
+    ],
+    libs: [
+        "androidx.annotation_annotation",
+    ],
+}
+
+// Full privileged service APK / library combining Binder stub + core logic
+android_app {
+    name: "TemplateVehicleService",
+    manifest: "AndroidManifest.xml",
+    srcs: ["src/com/example/service/binder/**/*.java"],
+    static_libs: [
+        "TemplateVehicleServiceAidl",
+        "TemplateVehicleServiceCore",
+    ],
+    platform_apis: true,
+    privileged: true,
+    certificate: "platform",
+}
+
+// Fast host-side unit tests for core logic
+java_test_host {
+    name: "TemplateVehicleServiceHostTests",
+    srcs: ["tests/src/**/*.java"],
+    static_libs: [
+        "TemplateVehicleServiceCore",
+        "junit",
+        "mockito-robolectric-prebuilt",
+    ],
+    test_suites: ["general-tests"],
+}
