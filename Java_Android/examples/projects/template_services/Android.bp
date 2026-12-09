@@ -26,6 +26,34 @@ java_library {
     ],
 }
 
+// Platform plug-in: toyota product implementation of VehicleHalClient.
+// Exactly ONE platform library is linked into a product build.
+java_library {
+    name: "TemplateVehicleServicePlatformToyota",
+    srcs: ["platform_toyota/src/**/*.java"],
+    static_libs: [
+        "TemplateVehicleServiceCore",
+    ],
+}
+
+// Platform plug-in: bmw product implementation of VehicleHalClient.
+java_library {
+    name: "TemplateVehicleServicePlatformBmw",
+    srcs: ["platform_bmw/src/**/*.java"],
+    static_libs: [
+        "TemplateVehicleServiceCore",
+    ],
+}
+
+// Test-only fakes (hand-written test doubles). Never linked into product builds.
+java_library {
+    name: "TemplateVehicleServicePlatformMocks",
+    srcs: ["platform_mocks/src/**/*.java"],
+    static_libs: [
+        "TemplateVehicleServiceCore",
+    ],
+}
+
 // Full privileged service APK / library combining Binder stub + core logic
 android_app {
     name: "TemplateVehicleService",
@@ -46,6 +74,7 @@ java_test_host {
     srcs: ["tests/src/**/*.java"],
     static_libs: [
         "TemplateVehicleServiceCore",
+        "TemplateVehicleServicePlatformMocks",
         "junit",
         "mockito-robolectric-prebuilt",
     ],
